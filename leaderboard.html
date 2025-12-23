@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Top 50 | FootballPro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #05070a; color: white; font-family: 'Plus Jakarta Sans', sans-serif; }
+        .rank-card { transition: all 0.3s ease; border: 1px solid rgba(255,255,255,0.05); }
+        .rank-card:hover { transform: scale(1.02); border-color: #fbbf24; background: rgba(251, 191, 36, 0.05); }
+        .gold-glow { box-shadow: 0 0 20px rgba(251, 191, 36, 0.2); border-color: #fbbf24 !important; }
+    </style>
+</head>
+<body class="p-4 md:p-12">
+
+    <div class="max-w-5xl mx-auto">
+        <header class="flex flex-col md:flex-row justify-between items-center mb-16 gap-6">
+            <div>
+                <h1 class="text-5xl font-black italic uppercase tracking-tighter">Global <span class="text-amber-500">Top 50</span></h1>
+                <p class="text-slate-500 font-bold text-xs uppercase tracking-[0.4em] mt-2">All Eras • Sorted by Legacy Rating</p>
+            </div>
+            <a href="index.html" class="bg-amber-500 text-black px-8 py-3 rounded-2xl font-black uppercase text-xs hover:bg-white transition-all shadow-lg shadow-amber-500/20">
+                Back to Engine
+            </a>
+        </header>
+
+        <div id="leaderboard-grid" class="grid gap-4">
+            </div>
+    </div>
+
+    <script>
+        const players = [
+            // MODERN ERA
+            { name: "Lionel Messi", base: 92, cups: 45, img: "https://img.a.transfermarkt.technology/portrait/header/28003-1710242427.jpg" },
+            { name: "Cristiano Ronaldo", base: 91, cups: 35, img: "https://img.a.transfermarkt.technology/portrait/header/8198-1694609670.jpg" },
+            { name: "Luka Modric", base: 88, cups: 33, img: "https://img.a.transfermarkt.technology/portrait/header/27992-1683881432.jpg" },
+            { name: "Andrés Iniesta", base: 91, cups: 37, img: "https://img.a.transfermarkt.technology/portrait/header/3306-1696409054.jpg" },
+            { name: "Dani Alves", base: 87, cups: 43, img: "https://img.a.transfermarkt.technology/portrait/header/15951-1663914561.jpg" },
+            { name: "Karim Benzema", base: 90, cups: 32, img: "https://img.a.transfermarkt.technology/portrait/header/18922-1695030263.jpg" },
+            { name: "Robert Lewandowski", base: 90, cups: 28, img: "https://img.a.transfermarkt.technology/portrait/header/38253-1701118759.jpg" },
+            { name: "Kevin De Bruyne", base: 91, cups: 22, img: "https://img.a.transfermarkt.technology/portrait/header/88755-1721035655.jpg" },
+            { name: "Kylian Mbappé", base: 91, cups: 17, img: "https://img.a.transfermarkt.technology/portrait/header/342229-1632683753.jpg" },
+            { name: "Erling Haaland", base: 91, cups: 8, img: "https://img.a.transfermarkt.technology/portrait/header/418560-1721035513.jpg" },
+            { name: "Neymar Jr", base: 89, cups: 27, img: "https://img.a.transfermarkt.technology/portrait/header/68273-1701114561.jpg" },
+            { name: "Sergio Ramos", base: 89, cups: 29, img: "https://img.a.transfermarkt.technology/portrait/header/25557-1683881472.jpg" },
+            { name: "Manuel Neuer", base: 90, cups: 31, img: "https://img.a.transfermarkt.technology/portrait/header/17259-1701113264.jpg" },
+            { name: "Xavi Hernandez", base: 91, cups: 33, img: "https://img.a.transfermarkt.technology/portrait/header/3302-1449133924.jpg" },
+            { name: "Toni Kroos", base: 89, cups: 34, img: "https://img.a.transfermarkt.technology/portrait/header/31909-1683881648.jpg" },
+            
+            // CLASSIC ERA
+            { name: "Ronaldo Nazário", base: 94, cups: 18, img: "https://img.a.transfermarkt.technology/portrait/header/3140-1449133880.jpg" },
+            { name: "Zinedine Zidane", base: 94, cups: 15, img: "https://img.a.transfermarkt.technology/portrait/header/3111-1449133870.jpg" },
+            { name: "Paolo Maldini", base: 94, cups: 26, img: "https://img.a.transfermarkt.technology/portrait/header/3169-1449133892.jpg" },
+            { name: "Ronaldinho", base: 91, cups: 13, img: "https://img.a.transfermarkt.technology/portrait/header/3373-1449133912.jpg" },
+            { name: "Thierry Henry", base: 92, cups: 21, img: "https://img.a.transfermarkt.technology/portrait/header/3207-1449133941.jpg" },
+            { name: "Gianluigi Buffon", base: 92, cups: 28, img: "https://img.a.transfermarkt.technology/portrait/header/3323-1691048689.jpg" },
+            { name: "Iker Casillas", base: 91, cups: 24, img: "https://img.a.transfermarkt.technology/portrait/header/3181-1449133894.jpg" },
+            { name: "Kaka", base: 91, cups: 10, img: "https://img.a.transfermarkt.technology/portrait/header/3366-1449133908.jpg" },
+            { name: "Luis Figo", base: 90, cups: 22, img: "https://img.a.transfermarkt.technology/portrait/header/3455-1678877119.jpg" },
+            { name: "Ryan Giggs", base: 88, cups: 36, img: "https://img.a.transfermarkt.technology/portrait/header/3405-1449133916.jpg" },
+            { name: "Paul Scholes", base: 89, cups: 25, img: "https://img.a.transfermarkt.technology/portrait/header/3390-1449133914.jpg" },
+            { name: "Roberto Carlos", base: 90, cups: 22, img: "https://img.a.transfermarkt.technology/portrait/header/3353-1449133902.jpg" },
+            { name: "Andrea Pirlo", base: 90, cups: 19, img: "https://img.a.transfermarkt.technology/portrait/header/3153-1449133886.jpg" },
+            { name: "David Beckham", base: 88, cups: 19, img: "https://img.a.transfermarkt.technology/portrait/header/3130-1449133878.jpg" },
+            { name: "Carles Puyol", base: 89, cups: 26, img: "https://img.a.transfermarkt.technology/portrait/header/3304-1449133928.jpg" },
+
+            // VINTAGE ERA
+            { name: "Pelé", base: 95, cups: 27, img: "https://img.a.transfermarkt.technology/portrait/header/15175-1449134101.jpg" },
+            { name: "Diego Maradona", base: 94, cups: 9, img: "https://img.a.transfermarkt.technology/portrait/header/8024-1449134118.jpg" },
+            { name: "Johan Cruyff", base: 93, cups: 22, img: "https://img.a.transfermarkt.technology/portrait/header/15177-1449134103.jpg" },
+            { name: "Franz Beckenbauer", base: 94, cups: 19, img: "https://img.a.transfermarkt.technology/portrait/header/15178-1449134104.jpg" },
+            { name: "Lev Yashin", base: 94, cups: 8, img: "https://img.a.transfermarkt.technology/portrait/header/15170-1449134096.jpg" },
+            { name: "Eusébio", base: 92, cups: 17, img: "https://img.a.transfermarkt.technology/portrait/header/15174-1449134100.jpg" },
+            { name: "Ferenc Puskás", base: 92, cups: 15, img: "https://img.a.transfermarkt.technology/portrait/header/15172-1449134098.jpg" },
+            { name: "Gerd Müller", base: 91, cups: 16, img: "https://img.a.transfermarkt.technology/portrait/header/15179-1449134105.jpg" },
+            { name: "Marco van Basten", base: 91, cups: 18, img: "https://img.a.transfermarkt.technology/portrait/header/15181-1449134107.jpg" },
+            { name: "Michel Platini", base: 92, cups: 12, img: "https://img.a.transfermarkt.technology/portrait/header/15176-1449134102.jpg" },
+            { name: "George Best", base: 90, cups: 5, img: "https://img.a.transfermarkt.technology/portrait/header/15171-1449134097.jpg" },
+            { name: "Bobby Moore", base: 91, cups: 5, img: "https://img.a.transfermarkt.technology/portrait/header/15173-1449134099.jpg" },
+            { name: "Franco Baresi", base: 93, cups: 21, img: "https://img.a.transfermarkt.technology/portrait/header/15182-1449134108.jpg" },
+            { name: "Dino Zoff", base: 91, cups: 13, img: "https://img.a.transfermarkt.technology/portrait/header/15183-1449134109.jpg" },
+            { name: "Socrates", base: 89, cups: 4, img: "https://img.a.transfermarkt.technology/portrait/header/15180-1449134106.jpg" },
+            { name: "Alfredo Di Stéfano", base: 93, cups: 20, img: "https://img.a.transfermarkt.technology/portrait/header/15172-1449134098.jpg" },
+            { name: "Zico", base: 91, cups: 14, img: "https://img.a.transfermarkt.technology/portrait/header/15180-1449134106.jpg" },
+            { name: "Ruud Gullit", base: 90, cups: 14, img: "https://img.a.transfermarkt.technology/portrait/header/15181-1449134107.jpg" },
+            { name: "Lothar Matthäus", base: 91, cups: 19, img: "https://img.a.transfermarkt.technology/portrait/header/3323-1691048689.jpg" },
+            { name: "Kenny Dalglish", base: 89, cups: 24, img: "https://img.a.transfermarkt.technology/portrait/header/3405-1449133916.jpg" }
+        ];
+
+        function renderLeaderboard() {
+            const grid = document.getElementById('leaderboard-grid');
+            
+            // 1. Calculate Score and Sort
+            const sortedPlayers = players.map(p => {
+                const legacyScore = p.base + (Math.floor(p.cups / 5) * 2);
+                return { ...p, legacyScore };
+            }).sort((a, b) => b.legacyScore - a.legacyScore);
+
+            // 2. Clear grid
+            grid.innerHTML = '';
+
+            // 3. Render Top 50
+            sortedPlayers.forEach((player, index) => {
+                const isTop3 = index < 3;
+                const card = `
+                    <div class="rank-card flex items-center justify-between bg-[#0f1218] p-5 md:p-7 rounded-[35px] ${isTop3 ? 'gold-glow' : ''}">
+                        <div class="flex items-center gap-6">
+                            <span class="text-3xl font-black italic ${isTop3 ? 'text-amber-500' : 'text-slate-800'} w-12">#${index + 1}</span>
+                            <div class="relative">
+                                <img src="${player.img}" class="w-16 h-16 rounded-2xl object-cover border-2 ${isTop3 ? 'border-amber-500' : 'border-white/5'}">
+                                ${isTop3 ? '<span class="absolute -top-2 -right-2 bg-amber-500 text-black text-[10px] font-black px-2 py-0.5 rounded-full uppercase">Elite</span>' : ''}
+                            </div>
+                            <div>
+                                <h3 class="font-extrabold text-xl uppercase tracking-tight italic">${player.name}</h3>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-slate-500 text-[10px] font-black uppercase tracking-widest">${player.cups} Career Cups</span>
+                                    <span class="w-1 h-1 bg-slate-700 rounded-full"></span>
+                                    <span class="text-slate-600 text-[10px] font-bold uppercase tracking-widest">Base ${player.base}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-4xl font-[1000] italic text-amber-500 leading-none">${player.legacyScore}</div>
+                            <span class="text-[9px] font-black text-slate-600 uppercase tracking-[0.2em]">Rating</span>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += card;
+            });
+        }
+
+        renderLeaderboard();
+    </script>
+</body>
+</html>
